@@ -1,0 +1,61 @@
+create table pacientes (
+  id uuid primary key default gen_random_uuid(),
+  nombre text,
+  telefono text,
+  email text,
+  tipo_bono integer,
+  sesiones_restantes integer
+);
+
+create table citas (
+  id uuid primary key default gen_random_uuid(),
+  paciente text,
+  fecha date,
+  hora_inicio time,
+  modalidad text,
+  forzada boolean default false,
+  estado text
+);
+npm install @supabase/supabase-js
+import { createClient } from '@supabase/supabase-js'
+
+const supabaseUrl = 'TU_URL'
+const supabaseKey = 'TU_ANON_KEY'
+
+export const supabase = createClient(supabaseUrl, supabaseKey)
+async function cargarCitas() {
+  const { data } = await supabase.from("citas").select("*");
+  setCitas(data);
+}
+
+useEffect(() => {
+  cargarCitas();
+}, []);
+npm install -g vercel
+vercel
+https://agenda-psicologa.vercel.app
+npm install vite-plugin-pwa
+import { VitePWA } from 'vite-plugin-pwa'
+
+export default {
+  plugins: [
+    VitePWA({
+      registerType: 'autoUpdate',
+      manifest: {
+        name: 'Agenda Psicóloga',
+        short_name: 'Agenda',
+        start_url: '/',
+        display: 'standalone',
+        background_color: '#ffffff',
+        theme_color: '#3B82F6',
+        icons: [
+          {
+            src: '/icon.png',
+            sizes: '192x192',
+            type: 'image/png'
+          }
+        ]
+      }
+    })
+  ]
+}
